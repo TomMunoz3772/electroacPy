@@ -1,6 +1,6 @@
 # Geometry import and meshing
 
-In the following sections, we demonstrate ElectroacPy's capabilities using a three-way loudspeaker. The left sub-figure of {numref}`cad-sim-model` shows the system in its relatively complex CAD form: drivers are fully detailed, including the cone, basket, motor, etc., and the enclosure accounts for internal separations, port dimensions, and wall thickness. However, this level of detail is unnecessary for simple exterior-field studies, as many features will not significantly impact the acoustic radiation. Therefore, we simplify the system by retaining only the outer shell and representing each radiating element as flat surfaces --- see the right sub-figure of {numref}`cad-sim-model`. These significant simplifications should still provide valuable insights into acoustic radiation.
+In the following sections, we demonstrate ElectroacPy's capabilities using a three-way loudspeaker. The left sub-figure of {numref}`cad-sim-model` shows the system in its relatively complex CAD form: drivers are fully detailed, including the cone, basket, motor, etc., and the enclosure accounts for internal separations, port dimensions, and wall thickness. However, this level of detail is unnecessary for simple exterior-field studies, as many features will not significantly impact the acoustic radiation. Therefore, we simplify the system by retaining only the outer shell and representing each radiating element as flat surfaces — see the right sub-figure of {numref}`cad-sim-model`. These significant simplifications should still provide valuable insights into acoustic radiation.
 
 
 <!-- ```{figure} ./system_images/studio_monitor.png
@@ -29,7 +29,7 @@ CAD model (left) and simplified version for simulation (right).
 ## Mesh
 A mesh of the system is required for simulation with bempp. As noted in its documentation, mesh imports are handled with [meshio](https://github.com/nschloe/meshio). Compatible mesh formats are listed on its GitHub page[^troublesAhead]. To simplify the process of meshing geometries, ElectroacPy provides a small wrapper for the [Gmsh](https://gmsh.info/) API. This is what we'll use for our study.
 
-[^troublesAhead]: For now, the import of other file than *.med and *.msh as been removed, as meshio has a tendency of removing physical groups.
+[^troublesAhead]: For now, importing other files than *.med and *.msh is blocked, as meshio has a tendency of removing physical groups.
 
 Once your geometry is exported as a `.step` file, you can create a `CAD` object with `generalToolbox`:
 
@@ -81,7 +81,7 @@ Of course, using a global mesh size can be restrictive. Therefore, it is possibl
 #%% Set global size (1kHz)
 lmax = 343/1e3/6
 lmin = lmax/10
-c
+
 #%% import geo
 cad = gtb.meshCAD("../geo/step_export/simulation_cad.step", 
                   minSize=lmin, maxSize=lmax)
@@ -104,7 +104,7 @@ Refined mesh.
 
 As you can see, although the smaller mesh was intended to be applied only to the tweeter and baffle, it is also present on the subwoofer, midrange, and port. This is a potential area for improvement in ElectroacPy's automated API calls.
 
-A final note: after creating surface groups, `meshCAD` will automatically regroup all remaining surfaces into a single group called "enclosure" --- this ensures that all surfaces are properly loaded into bempp.
+A final note: after creating surface groups, `meshCAD` will automatically regroup all remaining surfaces into a single group called "enclosure" — this ensures that all surfaces are properly loaded into bempp.
 
 
 # Automated Geometry

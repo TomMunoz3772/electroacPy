@@ -4,7 +4,7 @@
 
 In electroacPy, all speaker-related classes are grouped within the **speakerSim** submodule:
 
-- **electroAcousticDriver**: basic class to store driver parameters and plot related impedance and mechanical behavior --- where functions like `.plotZe()` and `.plotXVA()` are defined. These objects are stored in the `.driver[]` dictionary of loudspeaker systems,
+- **electroAcousticDriver**: basic class to store driver parameters and plot related impedance and mechanical behavior — where functions like `.plotZe()` and `.plotXVA()` are defined. These objects are stored in the `.driver[]` dictionary of loudspeaker systems,
 - **speakerBox**: class to create enclosures based on given dimensions. Can be associated to drivers to estimate related velocities. **speakerBox** are saved in the `.enclosure[]` dictionary.
 - **xovers**: filtering functions applied to radiated pressure. Stored in the `.network[]` dictionary.
 
@@ -45,7 +45,7 @@ A good thing to note is that `.plotZe()` will actually plot the input impedance 
 ### **speakerBox**
 As explained in the lumped-element modeler for enclosures, all **speakerBox** objects are primarily defined by their respective box volumes. Then, depending on user inputs, different types of systems can be created. This section illustrates the various lumped networks for each enclosure design and clarifies which parameters correspond to specific elements of the system.
 
-The alignments given in the following of this section are based on the [Wavecor WF275BD01](https://loudspeakerdatabase.com/Wavecor/WF275BD01) mid-bass driver. These are computed following the monopole equation --- mounted in an infinite baffle:
+The alignments given in the following of this section are based on the [Wavecor WF275BD01](https://loudspeakerdatabase.com/Wavecor/WF275BD01) mid-bass driver. These are computed following the monopole equation — mounted in an infinite baffle:
 
 $$
 P = j\omega \rho Q \times \frac{e^{-jkr}}{2\pi r},
@@ -84,12 +84,12 @@ $$
 with:
 
 - $V_b$ the enclosure volume, 
-- $rho$, $c$ the air density and speed of sound,
+- $\rho$, $c$ the air density and speed of sound,
 - $f_c$ the resonance frequency of the driver inside the enclosure, 
 - $Q_{ab}$ the quality factor linked to acoustic losses in the enclosure,
 - $Q_{al}$ the quality factor linked to acoustic leakage out of the enclosure.
 
-By default in the `.lem_enclosure()` method, the Q factors are set to be `Qab=120` and `Qal=30`. These values usually sits between:
+By default in the `.lem_enclosure()` method, the Q factors are set to be `Qab=120` and `Qal=30`. These values usually sit between:
 
 $$
 30<Q_{ab}<100, ~~ 10<Q_{al}<30,
@@ -100,12 +100,12 @@ where lower values on the left indicate higher losses, while higher values on th
 ```{figure} ./LEM_backend_images/sealed.svg
 :label: sealed-alignment
 
-Example a sealed box loudspeaker alignment.
+Example of a sealed box loudspeaker alignment.
 ```
 
 
 #### ported enclosure
-Ported enclosures[^ported-box] are defined by adding --- to the `.lem_enclosure()` method --- a port's length $L_p$ and a corresponding radius *or* cross-section area: $r_p$ or $S_p$, respectively. Since ports are more than just straight tubes, it is possible to specify whether none, one, or both ends are flanged. This can be adjusted by setting the `flange` argument to either `"none"`, `"single"` or `"both"`. The following code shows the basics arguments for defining a ported box:
+Ported enclosures[^ported-box] are defined by adding — to the `.lem_enclosure()` method — a port's length $L_p$ and a corresponding radius *or* cross-section area: $r_p$ or $S_p$, respectively. Since ports are more than just straight tubes, it is possible to specify whether none, one, or both ends are flanged. This can be adjusted by setting the `flange` argument to either `"none"`, `"single"` or `"both"`. The following code shows the basics arguments for defining a ported box:
 
 [^ported-box]: Also known as bass-reflex.
 
@@ -156,7 +156,7 @@ Example of bass-reflex alignment.
 
 #### ABR configuration
 
-The ABR (or passive radiator) setup is really similar to the ported enclosure. The only difference is that it replaces the port (acoustic mass and resistance) by a membrane. Hence, the ABR is expressed as mechanical mass, resistance and compliance (`Mmd`, `Rmd`, `Cmd` and associated radiating surface `Sd`) --- similar to what is found in the mechanical circuit of a electro-dynamic loudspeaker.
+The ABR (or passive radiator) setup is really similar to the ported enclosure. The only difference is that it replaces the port (acoustic mass and resistance) by a membrane. Hence, the ABR is expressed as mechanical mass, resistance and compliance (`Mmd`, `Rmd`, `Cmd` and associated radiating surface `Sd`) — similar to what is found in the mechanical circuit of an electro-dynamic loudspeaker.
 
 ```{figure} ./LEM_backend_images/0c_abr_box.svg
 :label: abr-box-c
@@ -191,8 +191,7 @@ Example of ABR alignment.
 ```
 
 #### 4th order bandpass (port / ABR)
-The 4th order bandpass enclosure has its loudspeaker radiating into a front volume $V_f$. In that configuration, the port (or ABR) is the only radiating element of the system --- connected to the front volume. Similarly to bass-reflex or ABR enclosures, the port dimensions or ABR parameters must be given as key arguments.
-
+The 4th order bandpass enclosure has its loudspeaker radiating into a front volume $V_f$. In that configuration, the port (or ABR) is the only radiating element of the system — connected to the front volume. Similarly to bass-reflex or ABR enclosures, the port dimensions or ABR parameters must be given as key arguments.
 
 ```{figure} ./LEM_backend_images/0d_bandpassp_box.svg
 :label: bp-box-d
@@ -254,7 +253,7 @@ These configurations are achieved by setting an additional port / ABR into the `
 :scale: 50%
 :align: left
 
-6th order bandpass --- port.
+6th order bandpass — port.
 ```
 
 ```{figure} ./LEM_backend_images/0g_bandpassabr6_box.svg
@@ -262,7 +261,7 @@ These configurations are achieved by setting an additional port / ABR into the `
 :scale: 50%
 :align: right
 
-6th order bandpass --- ABR.
+6th order bandpass — ABR.
 ```
 <br>
 <br>
@@ -286,14 +285,14 @@ system.lem_enclosure("bp_abr", Vb, Vf, Mmd, Cmd, Rmd, Sd,
 :label:bp6-port-box
 :align: center
 
-6th order bandpass --- port.
+6th order bandpass — port.
 ```
 
 ```{figure} ./LEM_backend_images/07_bandpass6_abr.svg
 :label:bp6-abr-box
 :align: center
 
-6th order bandpass --- ABR.
+6th order bandpass — ABR.
 ```
 
 

@@ -1,9 +1,9 @@
 # Lumped Element Modeler
-ElectroacPy lumped modeler allows the simulation of loudspeaker drivers in enclosures. All velocities computed --- from driver membrane to port particle velocity --- can then be set as input surface-velocity in the BEM modeler. This chapter explains how to create and add **drivers** and **enclosures** to a **loudspeakerSystem**.
+ElectroacPy lumped modeler allows the simulation of loudspeaker drivers in enclosures. All velocities computed — from driver membrane to port particle velocity — can then be set as input surface-velocity in the BEM modeler. This chapter explains how to create and add **drivers** and **enclosures** to a **loudspeakerSystem**.
 
 
 ```{figure} ./drawings/LEM.svg
-:label:drawing-lem
+:label: drawing-lem
 
 Lumped-Modeler structure.
 ```
@@ -48,7 +48,7 @@ For now, electroacPy supports the following file format:
 - .sdrv (speakerSim),
 - .qsp (Qspeaker).
 
-Once parameters are loaded in a **driver**, it is possible to plot its electrical impedance and mechanical behavior using `.plotZe()` and `.plotXVA()`. To access these functions, the object is called from its `.driver[]` dictionary. Resulting plot are shown in {numref}`woofer-ze` and {numref}`woofer-xva`.
+Once parameters are loaded in a **driver**, it is possible to plot its electrical impedance and mechanical behavior using `.plotZe()` and `.plotXVA()`. To access these functions, the object is called from its `.driver[]` dictionary. Resulting plots are shown in {numref}`woofer-ze` and {numref}`woofer-xva`.
 
 ```python
 system.driver["SB34"].plotZe()
@@ -73,14 +73,14 @@ Before working with **enclosures**, two small methods are available: `.sealedAli
 [^tkinter_shenanigans]: It is important to note that Tkinter windows will block the execution of code. This is normal behavior.
 
 ```{figure} ./lumped_images/ported_alignment_tool_b.png
-:label: ported-aligment
+:label: ported-alignment
 
 Ported alignment tool.
 ```
 
 
 ## `.enclosure[]`
-The `.lem_enclosure()` method offers seven types of pre-defined cabinets. Each depend on the `**kwargs` called when creating an **enclosure**. When calling the acoustic volume `Vb` alone, the default enclosure is sealed. The following table shows how to get each pre-defined setups.
+The `.lem_enclosure()` method offers seven types of pre-defined cabinets. Each depends on the `**kwargs` called when creating an **enclosure**. When calling the acoustic volume `Vb` alone, the default enclosure is sealed. The following table shows how to get each pre-defined setup.
 
 | Configuration | Inputs | unit | meaning |
 |---|---|---|---|
@@ -92,7 +92,7 @@ The `.lem_enclosure()` method offers seven types of pre-defined cabinets. Each d
 | Bandpass (port) - 6$^{th}$ order | Vf<br>Lp - Lp2<br>rp - rp2<br>Sp - Sp2 | m$^3$<br>m<br>m<br>m$^2$ | front volume<br>front and back port length<br>front and back port radius<br>front and back port cross-section area |
 | Bandpass (ABR) - 6$^{th}$ order | Vf<br>Mmd - Mmd2<br>Cmd - Cmd2<br>Rmd - Rmd2<br>Sd - Sd2 | m$^3$<br>kg<br>m/N<br>kg/s<br>m$^2$ | front volume<br>front and back moving mass<br>front and back suspension compliance<br>front and back mechanical resistance<br>front and back radiating surface |
 
-In our example, we create a ported woofer and a sealed midrange. Again, `.plotZe()` and `.plotXVA()` display general characteristics of our system --- see {numref}`ported-ze` and {numref}`ported-xva`.
+In our example, we create a ported woofer and a sealed midrange. Again, `.plotZe()` and `.plotXVA()` display general characteristics of our system — see {numref}`ported-ze` and {numref}`ported-xva`.
 
 ```python
 system.lem_enclosure("ported_LF", 40e-3, 
@@ -129,8 +129,8 @@ A few notes about the previous **enclosure** definition:
 - `Qab` is the quality factor linked to acoustic losses inside the enclosure, generally `30<Qab<120`,
 - `Qal` is the quality factor of acoustic leakage, generally `10<Qal<30`,
 - `ref2bem` allows to link velocities to radiating surfaces in the BEM simulations. Port and passive radiator should always be defined as the last item,
-- `setDriver` takes the corresponding driver (from `.driver[]`) and compute its velocity inside the enclosure,
-- `Nd` represent the number of drivers to set in the enclosure, 
+- `setDriver` takes the corresponding driver (from `.driver[]`) and computes its velocity inside the enclosure,
+- `Nd` represents the number of drivers to set in the enclosure, 
 - `wiring` is the driver configuration, it defaults to `"parallel"`,
 - the tweeter is not set in an enclosure as we assume that its acoustic load is already accounted for in its lumped parameters (which is not a generality).
 

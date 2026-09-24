@@ -1,19 +1,15 @@
+# See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: ElectroacPy
-  #authors:
-  #  - name: Tom Munoz
-  copyright: '2026'
-  github: TomMunoz3772/electroacPy/
-  bibliography:
-    - biblio.bib
-  exports:
-    - format: pdf
-      template: plain_latex_book
-      output: exports/book.pdf
+  id: 8274d191-2920-4a77-a7a0-c7d91468624d
+  # title: electroacPy
+  # description:
+  # keywords: []
+  # authors: []
+  github: https://github.com/TomMunoz3772/electroacPy
   toc:
     - file: 00-aa-introduction.md
-    - title: Walkthrough
+    - title: Walktrough
       children:
         - file: 01-aa-loudspeaker_system.md
         - file: 01-ab-system_and_mesh.md
@@ -26,17 +22,19 @@ project:
         - file: 02-ac-boundary_conditions.md
         - file: 02-ad-evaluations.md
         - file: 02-ae-automated_geometries.md
- #       - file: 02-af-acceleration_projection.md
     - title: Back-end
       children:
-        - file: 03-ab-circuitSolver.md
-        - file: 03-ac-LEM.md
-        - file: 03-ad-BEM.md
-#    - title: References
-#      children:
-#        - file: 100-ref.md
+      - file: 03-ab-circuitSolver.md
+      - file: 03-ac-LEM.md
+      - file: 03-ad-BEM.md
+    - file: 100-ref.md
+  bibliography:
+   - biblio.bib 
+
 site:
-  options:
-    logo: logo.png
-    folders: true
+  title: electroacPy
+  authors: [Tom Munoz]
   template: book-theme
+  options:
+  #   favicon: favicon.ico
+    logo: logo.png

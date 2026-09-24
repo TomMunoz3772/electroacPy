@@ -42,7 +42,7 @@ system.filter_network("HF_xover", ref2bem=4, ref2study="free-field")
 system.filter_addHighPassBQ("HF_xover", "hp1", 3500, 0.5, dBGain=-4)
 ```
 
-Networks will automatically update the frequency response of previously computed studies. The `.plot_results()` method will display updated data. If you want to have a better look at each network response, you can either use the `.plot_xovers()` method, or extract the transfer function with `.crossover["reference"].h` --- {numref}`xover` is made using the following code:
+Networks will automatically update the frequency response of previously computed studies. The `.plot_results()` method will display updated data. If you want to have a better look at each network response, you can either use the `.plot_xovers()` method, or extract the transfer function with `.crossover["reference"].h` — {numref}`xover` is made using the following code:
 
 ```python
 #%% Transfer functions
@@ -97,12 +97,12 @@ Filtered loudspeaker response.
 It is important to note that electroacPy's crossover tools are considered as digital filters: interactions between speaker and supposed electrical components are not taken into account. In order to have a better understanding of the electrical behavior with passive components, it is either possible to use the **circuitSolver** class, or to export results to an external software for crossover design. 
 
 ## Export simulation data
-For now, it is only possible to export directivity and impedance data. The following code extracts pressure and impedance with `.export_directivity()` and `.export_impedance()`. Results are then imported into VituixCAD as shown in {numref}`vituixcad-import`. In the import window, you can notice that the "Minimum phase" box is checked: this helps reducing the comb-filtering coming from VituixCAD re-calculation of radiated pressure. Keep in mind that the overall radiation will be slightly off; you can un-check this box if you want a better estimation (although "noisier").
+For now, it is only possible to export directivity and impedance data. The following code extracts pressure and impedance with `.export_directivity()` and `.export_impedance()`. Results are then imported into VituixCAD as shown in {numref}`vituixcad-import`. In the import window, you can notice that the "Minimum phase" box is checked: this helps reduce the comb-filtering coming from VituixCAD re-calculation of radiated pressure. Keep in mind that the overall radiation will be slightly off; you can un-check this box if you want a better estimation (although "noisier").
 
-The export syntax are:
+The export syntax is:
 ```python
 # directivity
-system.export_directivity(folder_path,      # path to export folder (mkdir if doesn't exists)
+system.export_directivity(folder_path,      # path to export folder (mkdir if doesn't exist)
                           file_name,        # file prefix (angles are added to it)
                           study,            # study to export
                           evaluation,       # evaluation setup to export
@@ -111,7 +111,7 @@ system.export_directivity(folder_path,      # path to export folder (mkdir if do
                           frd)              # if True, uses *.frd extension, optional
 
 # impedance
-system.export_impedance(folder_path, # path to export folder (mkdir if doesn't exists)
+system.export_impedance(folder_path, # path to export folder (mkdir if doesn't exist)
                         file_name,   # file name
                         objName,     # driver object or enclosure object to export
                         zma)         # if True, uses *.zma extension, optional
@@ -156,7 +156,7 @@ Frequency response, directivity and impedance plot without crossovers.
 Frequency response, directivity and impedance plot of system with crossovers.
 ```
 
-If you'd rather use Xsim for your design, it is possible to add the `frd=True` and `zma=True` to the directivity and impedance export functions. By doing that, `.export_directivity()` and `.export_impedance()` use`*.frd` and `*.zma` extensions instead of `*.txt`.
+If you'd rather use Xsim for your design, it is possible to add the `frd=True` and `zma=True` to the directivity and impedance export functions. By doing that, `.export_directivity()` and `.export_impedance()` use `*.frd` and `*.zma` extensions instead of `*.txt`.
 
 ```python
 # directivity export
@@ -177,4 +177,4 @@ Crossover design with Xsim4.
 ```
 
 
-As you'll see in section **{ref}`Application example <monitorCrossover>`**, it is possible re-create the above crossover using electroacPy's own Modified Nodal Analysis (MNA) tool: **circuitSolver**.
+As you'll see in section **{ref}`Application example <monitorCrossover>`**, it is possible to re-create the above crossover using electroacPy's own Modified Nodal Analysis (MNA) tool: **circuitSolver**.

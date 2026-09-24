@@ -9,7 +9,7 @@ $$
 \iint_S \left[ p(\textbf{y}) \frac{\partial G(\textbf{x}, \textbf{y})}{\partial n(\textbf{y})} - \frac{\partial p(\textbf{y})}{\partial n(\textbf{y})}G(\textbf{x}, \textbf{y}) \right]dS = \begin{cases} p(\textbf{x}), & \textbf{x} \in B_e \\ \frac{1}{2}p(\textbf{x}), & \textbf{x} \in S \\ 0,& \textbf{x} \in B_i \end{cases}
 $$
 
-where **x** is a point in space, **y** is a point on the system boundary $S$; and where $B_e$ and $B_i$ the exterior and interior domains. In the case of bempp-cl (and these equations) the propagation convention is $e^{+jkr}$[^conventionStuff]. The green function $G(\textbf{x}, \textbf{y})$ used is:
+where **x** is a point in space, **y** is a point on the system boundary $S$; and where $B_e$ and $B_i$ the exterior and interior domains. In the case of bempp-cl (and these equations) the propagation convention is $e^{+jkr}$[^conventionStuff]. The Green's function $G(\textbf{x}, \textbf{y})$ used is:
 
 [^conventionStuff]: ElectroacPy uses $-k$ in the boundary and potential equations to change the convention to $e^{-jkr}$. Better results were obtained with it. Wouldn't be able to explain why.
 
@@ -21,7 +21,7 @@ The BEM is done in two steps:
 - calculation of the pressure on the system’s boundaries,
 - calculation of the pressure at external points (or grids). Because it is closely related to the **evaluation** class, this point is discussed in the next section.
 
-By writing the integral equation under the matrix form $Ax=b$, we can solve for $x$ --- the acoustic pressure:
+By writing the integral equation under the matrix form $Ax=b$, we can solve for $x$ — the acoustic pressure:
 
 $$
     \left[ D - \frac{1}{2} I \right] P_s = j\omega \rho S U,
@@ -77,7 +77,7 @@ p_total, _ = gmres(double_layer - 0.5 * identity,
 p_total.plot(transformation="real")
 ```
 
-If Gmsh is installed --- and accessible through Python --- `p_total.plot(transformation="real")` will display the pressure over the system's mesh:
+If Gmsh is installed — and accessible through Python — `p_total.plot(transformation="real")` will display the pressure over the system's mesh:
 
 ```{figure} ./BEM_backend_images/pressure_sphere.png
 :label: pressure-sphere
@@ -89,8 +89,8 @@ Pressure distribution over a spherical loudspeaker.
 It might be important to take a bit of time to explain what is happening in the above code:
 
 - spaces without associated `segments` refer to the whole grid (mesh),
-- `[P, 1]` means that the space is a continuous polynomial of order 1. In other terms, it means that its degrees of freedom (DOFs) are located at each vertices of its cells (triangles in bempp-cl case),
-- `[DP, 0]` refers to a discontinuous space of order 0; its DOFs are located at the centre of each triangles. Discontinuous spaces are often used to describe sources,
+- `[P, 1]` means that the space is a continuous polynomial of order 1. In other terms, it means that its degrees of freedom (DOFs) are located at each vertex of its cells (triangles in bempp-cl case),
+- `[DP, 0]` refers to a discontinuous space of order 0; its DOFs are located at the centre of each triangle. Discontinuous spaces are often used to describe sources,
 - a GridFunction applies specific coefficients to the considered space, the coefficients are set in an array of length `dof_count`. If we take the example of {numref}`SD-layers`, the single layer would have 3 DOFs (at the center of each cells).
 
 
@@ -101,7 +101,7 @@ $$
 P = DP_s - j\omega\rho SU,
 $$
 
-with $P$ the pressure at external points. In bempp-cl, it is written as follow.
+with $P$ the pressure at external points. In bempp-cl, it is written as follows.
 
 ```python
 from bempp.api.operators.potential import helmholtz as helmholtz_potential

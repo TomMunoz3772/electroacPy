@@ -1,16 +1,16 @@
 # Boundary Element Modeler
 ElectroacPy BEM modeler aims at automating the creation of [bempp-cl studies](https://bempp.com/installation.html): applying velocity to radiating elements, placement of evaluation points in 3D space, definition of the system based on boundary conditions, etc.
 
-The BEM modeler is mostly focused on exterior acoustic radiation (e.g. a loudspeaker radiating in free-air), hence, a lot of functionality that you would find in commercial software are not available, such as interfaces between domains[^interface_note] or structural analysis. However, it is great for:
+The BEM modeler is mostly focused on exterior acoustic radiation (e.g. a loudspeaker radiating in free-air), hence, a lot of functionalities that can be found in commercial software are not available, such as interfaces between domains[^interface_note] or structural analysis. However, it is great for:
 
-[^interface_note]: It should be possible to implement it in bempp-cl.
+[^interface_note]: Though it probably should be possible to implement it in bempp-cl.
 
 - diffraction studies, 
-- signal processing applied to loudspeaker array (beamforming, spherical harmonics, etc.),
+- signal processing applied to loudspeaker arrays (beamforming, spherical harmonics, etc.),
 - projection of measured/simulated acceleration data.
 
 ```{figure} ./drawings/BEM.svg
-:label: 
+:label: BEM-structure 
 
 Structure of the Boundary-Element Modeler.
 ```
@@ -77,7 +77,7 @@ When an acoustic study is created, an **evaluation** object is automatically cre
 
 - `.evaluation_polarRadiation()`, get directivity information,
 - `.evaluation_pressureField()`, pressure across rectangular screens,
-- `.evaluation_fieldPoint()`, pressure at one (or more) user defined point,
+- `.evaluation_fieldPoint()`, pressure at one (or more) user-defined point(s),
 - `.evaluation_sphericalRadiation()`, acoustic radiation within a sphere of radius $r$,
 - `.evaluation_boundingBox()`, pressure within a parallelepiped,
 - `.evaluation_plottingGrid()`, import an external grid (must be a triangular mesh).
@@ -121,7 +121,7 @@ system.plot_results()
 ep.save("05_evaluation_setup", system)
 ```
 
-As you can see in this code, we use the `.plot_system()` function[^pyvistaNote] --- this will display the 3D placement of evaluation points and boundaries as shown by {numref}`plot-system`. You may also have noticed that the `.run()` command is used again: electroacPy automatically skips any boundary and potential evaluations already computed. 
+As you can see in this code, we use the `.plot_system()` function[^pyvistaNote] — this will display the 3D placement of evaluation points and boundaries as shown by {numref}`plot-system`. You may also have noticed that the `.run()` command is used again: electroacPy automatically skips any boundary and potential evaluations already computed. 
 
 [^pyvistaNote]: Similar to Tkinter window, PyVista plotter will *also* stop execution of code.
 
@@ -133,7 +133,7 @@ System under study and related evaluations.
 
 Acoustic results are displayed with `.plot_results()`, called from the system object. By default, all results will pop-up. It is possible to return specific results using the following arguments:
 
-- `study`, select specific study or group of study,
+- `study`, select specific study or group of studies,
 - `evaluation`, select specific evaluation(s)
 - `radiatingElement`, isolate radiating surfaces / elements
 - `bypass_xover`, bypasses filters if **crossovers** are defined.
@@ -151,7 +151,7 @@ system.plot_results(study="inf_ground",
 Pressure-Field plotter.
 ```
 
-When plotting a pressure field, a left click will return the frequency response function of the closest points. {numref}`plot-field-point` is an example of this tool. The legend should display the (x, y, z) position of field point.
+When plotting a pressure field, a left click will return the frequency response function of the closest points. {numref}`plot-field-point` is an example of this tool. The legend should display the (x, y, z) position of field points.
 
 ```{figure} ./boundary_images/field_point_from_field_b.svg
 :label: plot-field-point
@@ -159,7 +159,7 @@ When plotting a pressure field, a left click will return the frequency response 
 Extraction of FRF from field point.
 ```
 
-Polar responses are displayed using a Matplotlib viewer. It helps navigating through frequencies / angle with four sub-figures: SPL and normalized directivity, pressure and polar response --- see {numref}`plot-dir`.
+Polar responses are displayed using a Matplotlib viewer. It helps navigate through frequencies / angle with four sub-figures: SPL and normalized directivity, pressure and polar response — see {numref}`plot-dir`.
 
 ```{figure} ./boundary_images/directivity_plotter_b.svg
 :label: plot-dir
@@ -167,7 +167,6 @@ Polar responses are displayed using a Matplotlib viewer. It helps navigating thr
 Directivity plotter. Horizontal radiation in free-field.
 ```
 
-<!-- In that directivity plot, you can clearly see the limits of the simulation mesh. Because the mesh is relatively coarse, the accuracy of the results decreases significantly at high frequencies, to the point where the off-axis (±180°) pressure is no longer correct. Using a finer mesh will give better results, but will be longer to compute.  -->
 ## Note on imported grids
 ElectroacPy can use external meshes as evaluation grids. The resulting plots are displayed through Gmsh by calling its api. This means that Gmsh should be installed on your system and accessible through your computer's path. Depending on your OS, you'll probably need to setup this yourself. 
 
@@ -186,7 +185,7 @@ system.evaluation_plottingGrid("free-field", "hor_disc",
 
 Gmsh should open when calling the `.plot_results()` method. Two additional arguments can be passed: 
 
-- `transformation`, will plot the data with in different scales: `spl`, `real`, `imag` or `phase`. It is set to `'spl'` by default,
+- `transformation`, will plot the data in different scales: `spl`, `real`, `imag` or `phase`. It is set to `'spl'` by default,
 - `export_grid`, if set to a path or file (e.g. `"data_export.msh"`), will save the visualization where told. This is particularly helpful when Gmsh cannot be called through the Python console. 
 
 

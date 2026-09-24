@@ -39,9 +39,8 @@ frequency = gtb.freqop.freq_log10(10, 5000, 75)
 system = ep.loudspeakerSystem(frequency)
 ```
 
-
 ```{figure} ./drawings/System.svg
-:label:system-drawing
+:label: system-drawing
 
 Class structure.
 ```

@@ -6,7 +6,7 @@ Studies are generally not complete without setting at least a few evaluation poi
 Polar evaluations focus on determining the directivity patterns of acoustic sources. This method is essential for understanding how sound radiates in different directions, providing insights into the polar distribution of acoustic energy.
 
 ### Setup
-Polar evaluations are defined as follow:
+Polar evaluations are defined as follows:
 
 ``` python
 system.evaluation_polarRadiation("reference_study", # associated study    
@@ -93,7 +93,7 @@ Pressure-field evaluations calculate the acoustic pressure on a rectangular "scr
 
 
 ### Setup
-Pressure-field observations are defined as follow:
+Pressure-field observations are defined as follows:
 ```python
 system.evaluation_pressureField("reference_study", # reference study
                                 "evaluation_name", # evaluation label
@@ -166,7 +166,7 @@ The window in {numref}`pressure-field-gmsh` is displayed.
 Gmsh window for pressure-field visualizations.
 ```
 
-The advantage of using Gmsh is that it provides a lot of built-in options to change colormap, transformations, light position, mesh visibility and so on --- see {numref}`pressure-field-gmsh-2` for example.
+The advantage of using Gmsh is that it provides a lot of built-in options to change colormap, transformations, light position, mesh visibility and so on — see {numref}`pressure-field-gmsh-2` for example.
 
 ```{figure} ./evaluations_images/pressure-field-gmsh-window-2.png
 :label: pressure-field-gmsh-2

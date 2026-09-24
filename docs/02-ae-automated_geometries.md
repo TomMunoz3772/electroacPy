@@ -1,5 +1,5 @@
 (Automated-geo)=
-# Automated Geometries
+# Shoebox builder
 
 Very simple "shoebox"-like geometries can be built with electroacPy. These rectangular enclosures are built through their dimensions along the $x$, $y$ and $z$ axes, and can include one or more sub-surfaces to represent radiating or impedance boundaries. This simple geometry builder is accessed through the **shoebox** class:
 
@@ -21,7 +21,7 @@ box = gtb.shoebox(Lx,       # length along x axis (m)
 box.build()  # build the shoebox in a "*.msh" file
 ```
 
-This is technically all you need to create a simple shoebox mesh --- see {numref}`monitor-shoebox-mesh`. However, if additional boundaries are needed, the shoebox class becomes more complex to understand. In the following, we go through the global/local coordinate system, faces reference and how to add boundaries.
+This is technically all you need to create a simple shoebox mesh — see {numref}`monitor-shoebox-mesh`. However, if additional boundaries are needed, the shoebox class becomes more complex to understand. In the following, we go through the global/local coordinate system, faces reference and how to add boundaries.
 
 ```{figure} ./system_images/monitor_shoebox.png
 :label: monitor-shoebox-mesh
@@ -69,7 +69,7 @@ As you can see, depending on the `local` coordinates, the user can choose betwee
 (a) Centered local coordinates: `local="center"`. (b) Corner-based local coordinates: `local="corner"`.
 ```
 
-Generally used for both drivers and ports, circular boundaries are created as follow:
+Generally used for both drivers and ports, circular boundaries are created as follows:
 
 
 ``` python
@@ -169,7 +169,7 @@ Shoebox enclosure with rectangular port.
 :label: local-polygon
 :width: 15cm
 
-(a) Centered local coordinates: `local="center"`. (b) Corner-based local coordinates: `local="corner"`. Notice that the coordinates must be given in the trigonometric direction --- otherwise the mesh normals are inverted.
+(a) Centered local coordinates: `local="center"`. (b) Corner-based local coordinates: `local="corner"`. Notice that the coordinates must be given in the trigonometric direction — otherwise the mesh normals are inverted.
 ```
 
 Polygonal boundaries are created as such:

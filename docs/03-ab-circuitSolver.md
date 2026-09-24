@@ -1,6 +1,6 @@
 (chapter:circuitSolver)=
 # circuitSolver
-Before diving into the lumped-element wrappers, it is best to present the **circuitSolver** class. It lets the user create electrical networks and uses (a fairly simplified) Modified Nodal Analysis (MNA) to solve nodes potential and sources current in the frequency domain. It is the basis on which electroacPy's lumped-element classes are built. Using networks through **circuitSolver** allows much more flexibility when describing electro-acoustic networks --- as long as you know how to describe your system with lumped-elements.
+Before diving into the lumped-element wrappers, it is best to present the **circuitSolver** class. It lets the user create electrical networks and uses (a fairly simplified) Modified Nodal Analysis (MNA) to solve nodes potential and sources current in the frequency domain. It is the basis on which electroacPy's lumped-element classes are built. Using networks through **circuitSolver** allows much more flexibility when describing electro-acoustic networks — as long as you know how to describe your system with lumped-elements.
 
 Networks are initialized by creating a **circuit** object:
 
@@ -101,7 +101,7 @@ Because the three basic acoustic analogies[^acoustic-analogies] can be represent
 ```{figure} ./svg_circuitikz/acoustic_port.svg
 :label: cir-port
 
-**port(np, nm, Lp, Sp, rho=1.22, c=343)**. With `Lp` the port length and `rp` its radius --- both expressed in meters. In that component, Mp and Rp are the acoustic mass and losses, respectively.
+**port(np, nm, Lp, rp, rho=1.22, c=343)**. With `Lp` the port length and `rp` its radius — both expressed in meters. In that component, Mp and Rp are the acoustic mass and losses, respectively.
 ```
 
 ```{figure} ./svg_circuitikz/acoustic_membrane.svg
@@ -113,7 +113,7 @@ Because the three basic acoustic analogies[^acoustic-analogies] can be represent
 ```{figure} ./svg_circuitikz/acoustic_radiator.svg
 :label: cir-radiator
 
-**radiator(np, nm, Sd, rho=1.22, c=343)**. With `Sd` the radiating surface. This element computes the complex radiating impedance of a circular piston. It should be possible to approximate the radiation of a rectangular surface using this component without to much error. The negative node nm is usually connected to ground. A radiator can be a loudspeaker as well as a port, vibrating plate, etc.
+**radiator(np, nm, Sd, rho=1.22, c=343)**. With `Sd` the radiating surface. This element computes the complex radiating impedance of a circular piston. It should be possible to approximate the radiation of a rectangular surface using this component without too much error. The negative node nm is usually connected to ground. A radiator can be a loudspeaker as well as a port, vibrating plate, etc.
 ```
 
 ```{figure} ./svg_circuitikz/acoustic_generic.svg
@@ -187,7 +187,7 @@ Volume velocity at membrane.
 
 
 ### Coupler / Controlled sources
-For now, a single controlled source as been implemented. In electro-acoustics, controlled sources are generally used as a way to link two different domains (e.g. electric to mechanic).
+For now, a single controlled source has been implemented. In electro-acoustics, controlled sources are generally used as a way to link two different domains (e.g. electric to mechanic).
 
 ```{figure} ./svg_circuitikz/coupler_ccvs.svg
 :label: coupler-ccvs
@@ -254,7 +254,7 @@ Free-air velocity.
 ```
 
 ## Blocks
-Blocks regroup components into sub-circuits, allowing complex structures to be condensed into manageable 2- or 4-port modules for easier manipulation.
+Blocks regroup components into sub-circuits, it allows complex structures to be condensed into manageable 2- or 4-port modules for easier manipulation.
 
 ### electric
 At this stage of development, electric blocks are:
@@ -302,7 +302,7 @@ Frequency-response function of a 3rd order crossover stage.
 ```
 
 ### electrodynamic
-Electro-dynamic blocks connect electrical to mechanical and/or acoustical domain. For now, only the electro-acoustic driver (EAD) block exists. It essentially regroup the network of {numref}`coupler-spk` with two additional ports in the acoustical domain: front and back load.
+Electro-dynamic blocks connect electrical to mechanical and/or acoustical domain. For now, only the electro-acoustic driver (EAD) block exists. It essentially regroups the network of {numref}`coupler-spk` with two additional ports in the acoustical domain: front and back load.
 
 ```{figure} ./svg_circuitikz/EAD_component.svg
 :label: block-ead
@@ -311,7 +311,7 @@ Electro-dynamic blocks connect electrical to mechanical and/or acoustical domain
 **EAD(A, B, C, D, Le, ..., Sd, v_probe:optional)**. Representative 4-port model of the electro-acoustic-driver block. With `A` and `B` being the positive and negative electrical connections; `C` and `D` the front and back acoustic load. If a *str* (text) is passed to the `v_probe` argument, cone velocity can be extracted using `circuit.getFlow(your_str)`.
 ```
 
-In the next code, we compare different wiring combination of drive units (single speaker, 2-parallel, 2-series). Here, we consider equivalent input power across all three configuration.
+In the next code, we compare different wiring combination of drive units (single speaker, 2-parallel, 2-series). Here, we consider equivalent input power across all three configurations.
 
 ```python
 from electroacPy import gtb
@@ -501,7 +501,7 @@ system.filter_network("HF_xover", ref2bem=4, ref2study="free-field")
 system.filter_addTransferFunction("HF_xover", "hhf", H_hf)
 ```
 
-This code gives horizontal and vertical directivity responses as seen in {numref}`xover-rad-polar-hor` and {numref}`xover-rad-polar-ver`. The transfer functions of the crossover network is shown in {numref}`xover-TF`
+This code gives horizontal and vertical directivity responses as seen in {numref}`xover-rad-polar-hor` and {numref}`xover-rad-polar-ver`. The transfer functions of the crossover network are shown in {numref}`xover-TF`
 
 ```{figure} ./circuitSolver_images/monitor_passive_xover_rad_b.svg
 :label: xover-rad-polar-hor
@@ -517,7 +517,7 @@ Vertical directivity with passive crossovers.
 
 
 ```{figure} ./circuitSolver_images/xover_transfer_functions.svg
-:label: xover-tf
+:label: xover-TF
 
 Lowpass, bandpass, highpass and total response of the passive filter network.
 ```

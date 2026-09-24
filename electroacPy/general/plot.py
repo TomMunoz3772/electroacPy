@@ -187,6 +187,7 @@ def FRF(freq, H, transformation="SPL", logx=True, legend=None, **kwargs):  #logx
     Returns:
         None
     """
+    from matplotlib.ticker import EngFormatter
     from electroacPy.general.gain import SPL, dB
 
     # get kwargs
@@ -242,65 +243,85 @@ def FRF(freq, H, transformation="SPL", logx=True, legend=None, **kwargs):  #logx
         raise Exception("transformation not understood, "
                         "available transformations: 'SPL', 'dB', 'abs', 'phase', 'real', 'imag'")
 
-    plt.figure(figsize=kwargs.get('figsize', None))
+    # plt.figure(figsize=kwargs.get('figsize', None))
+    # for i in range(len(freq)):
+    #     if isinstance(H[i], list):
+    #         for j in range(len(H[i])):
+    #             if logx is True:
+    #                 if labels == None:
+    #                     plt.semilogx(freq[i], tr(H[i][j]))
+    #                 else:
+    #                     plt.semilogx(freq[i], tr(H[i][j]), label=labels[i][j])
+    #             else:
+    #                 if labels == None:
+    #                     plt.plot(freq[i], tr(H[i][j]))
+    #                 else:
+    #                     plt.plot(freq[i], tr(H[i][j]), label=labels[i][j])
+    #     else:
+    #         if logx is True:
+    #             if labels == None:
+    #                 plt.semilogx(freq[i], tr(H[i]))
+    #             else:
+    #                 plt.semilogx(freq[i], tr(H[i]), label=labels[i])
+    #         else:
+    #             if labels == None:
+    #                 plt.plot(freq[i], tr(H[i]))
+    #             else:
+    #                 plt.plot(freq[i], tr(H[i]), label=labels[i])
+    
+    fig, ax = plt.subplots(figsize=kwargs.get('figsize', None))
     for i in range(len(freq)):
         if isinstance(H[i], list):
             for j in range(len(H[i])):
-                if logx is True:
-                    if labels == None:
-                        plt.semilogx(freq[i], tr(H[i][j]))
-                    else:
-                        plt.semilogx(freq[i], tr(H[i][j]), label=labels[i][j])
+                if labels == None:
+                    ax.plot(freq[i], tr(H[i][j]))
                 else:
-                    if labels == None:
-                        plt.plot(freq[i], tr(H[i][j]))
-                    else:
-                        plt.plot(freq[i], tr(H[i][j]), label=labels[i][j])
+                    ax.plot(freq[i], tr(H[i][j]), label=labels[i][j])
         else:
-            if logx is True:
-                if labels == None:
-                    plt.semilogx(freq[i], tr(H[i]))
-                else:
-                    plt.semilogx(freq[i], tr(H[i]), label=labels[i])
+            if labels == None:
+                ax.plot(freq[i], tr(H[i]))
             else:
-                if labels == None:
-                    plt.plot(freq[i], tr(H[i]))
-                else:
-                    plt.plot(freq[i], tr(H[i]), label=labels[i])
+                ax.plot(freq[i], tr(H[i]), label=labels[i])
+    
+    if logx is True:
+        ax.set_xscale("log")
 
-    # plt.title('Frequency Response Function')
+    formatter0 = EngFormatter(unit='')
+    ax.xaxis.set_major_formatter(formatter0)
+
+    
     if labels != None:
         if "loc" in kwargs:
-            plt.legend(loc=kwargs["loc"])
+            ax.legend(loc=kwargs["loc"])
         else:
-            plt.legend(loc="best")
+            ax.legend(loc="best")
 
     if 'xlim' in kwargs:
-        plt.xlim(kwargs['xlim'])
+        ax.set_xlim(kwargs['xlim'])
     if 'ylim' in kwargs:
-        plt.ylim(kwargs['ylim'])
+        ax.set_ylim(kwargs['ylim'])
     if 'title' in kwargs:
-        plt.title(kwargs['title'])
+        ax.set_title(kwargs['title'])
     if 'xticks' in kwargs:
         xtick_label = []
         for i in range(len(kwargs['xticks'])):
             xtick_label.append(str(kwargs['xticks'][i]))
-        plt.xticks(kwargs['xticks'], labels=xtick_label)
+        ax.set_xticks(kwargs['xticks'], labels=xtick_label)
     if 'yticks' in kwargs:
         ytick_label = []
         for i in range(len(kwargs['yticks'])):
             ytick_label.append(str(kwargs['yticks'][i]))
-        plt.yticks(kwargs['yticks'], labels=ytick_label)
+        ax.set_yticks(kwargs['yticks'], labels=ytick_label)
     if 'ylabel' in kwargs:
-        plt.ylabel(kwargs['ylabel'])
+        ax.set_ylabel(kwargs['ylabel'])
     else:
-        plt.ylabel(tr_str)
+        ax.set_ylabel(tr_str)
     if 'xlabel' in kwargs:
-        plt.xlabel(kwargs['xlabel'])
+        ax.set_xlabel(kwargs['xlabel'])
     else:
-        plt.xlabel('Frequency [Hz]')
+        ax.set_xlabel('Frequency [Hz]')
 
-    plt.grid(True, which='both', linestyle='dotted')
+    ax.grid(True, which='both', linestyle='dotted')
 
     if "save" in kwargs:
         if isinstance(kwargs['save'], str):

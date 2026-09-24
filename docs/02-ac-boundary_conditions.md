@@ -4,7 +4,7 @@ Boundaries are a key aspect of acoustic simulations. While a loudspeaker can gen
 In that fashion, electroacPy provides the **boundaryConditions** class. While for now, it has only been used to create an infinite boundary (simulate the presence of a floor), it is possible to set impedance data on mesh surfaces.
 
 ## Implementation
-Boundary conditions should be passed as keyword arguments of the `.study_acousticBEM()` and `.study_acousticPointSource()` methods. A **boundaryCondition** object is created as follow:
+Boundary conditions should be passed as keyword arguments of the `.study_acousticBEM()` and `.study_acousticPointSource()` methods. A **boundaryCondition** object is created as follows:
 
 ```python
 from electroacPy.acousticSim.bem import boundaryConditions
@@ -13,7 +13,7 @@ bc = boundaryConditions(rho=1.22,  # optional
                         c=343)     # optional
 ```
 
-At this stage, `bc` empty. Depending on the system's boundaries, two methods are available:
+At this stage, `bc` is empty. Depending on the system's boundaries, two methods are available:
 
 - `.addInfiniteBoundary(normal, offset)`,
 - `.addSurfaceImpedance(name, index, data_type, value)`.
@@ -78,7 +78,7 @@ A surface impedance is set over the physical groups listed in the `index` argume
 - `"absorption"`: the absorption coefficient, between 0 and 1,
 - `"reflection"`: the reflection coefficient, between 0 and 1.
 
-These data can either be given as single values or as frequency dependent variables. For its BEM computations, bempp-cl uses the normalized specific impedance $Z_n = \frac{Z}{\rho c}$ --- the normalization is done automatically.
+These data can either be given as single values or as frequency dependent variables. For its BEM computations, bempp-cl uses the normalized specific impedance $Z_n = \frac{Z}{\rho c}$ — the normalization is done automatically.
 
 
 ## Practical example
@@ -128,7 +128,7 @@ If we set $r_s=1 \times Z_c$ and $N=5$, we get the impedance and absorption coef
 Impedance (left) and absorption (right) of the 34 Hz narrow-band absorber.
 ```
 
-Generally, the absorber is placed in a pressure extrema of the room --- as shown in {numref}`room-w-absorber`.
+Generally, the absorber is placed in a pressure extrema of the room — as shown in {numref}`room-w-absorber`.
 
 ```{figure} ./boundary_conditions_images/source_mic_absA.png
 :label: room-w-absorber
@@ -144,7 +144,7 @@ def resonance_absorber(frequency, f0, N, rs_factor, rho=1.22, c=343):
     Create a resonance absorber
 
     Parameters
-    ----------
+    ———-
     frequency : numpy array
         frequency range of the absorber.
     f0 : float
@@ -159,7 +159,7 @@ def resonance_absorber(frequency, f0, N, rs_factor, rho=1.22, c=343):
         Speed of sound in air. The default is 343.
 
     Returns
-    -------
+    ——-
     Z : numpy array
         Impedance response as function of frequency.
 
@@ -188,7 +188,7 @@ room_mesh   = "../geo/mesh/room_abs.msh"
 # ...
 
 #%% Define boundary conditions
-Z = resonance_absorber(frequency, f0=34, N=5, rs=1)
+Z = resonance_absorber(frequency, f0=34, N=5, rs_factor=1)
 bc = boundaryConditions()
 bc.addSurfaceImpedance("absorber_34_Hz", 2, "impedance", Z)
 
@@ -201,7 +201,7 @@ sim.study_acousticPointSource("room", [xSce], "source",
                               boundary_condition=bc)
 ```
 
-{numref}`pressure-response-B` displays the resulting in-room response with a narrow-band absorber. Although the absorber significantly reduces the 34 Hz peak --- which was the main target --- slight alterations are noticeable at higher frequencies. These changes occur because the room's effective volume decreases when the absorber is introduced.
+{numref}`pressure-response-B` displays the resulting in-room response with a narrow-band absorber. Although the absorber significantly reduces the 34 Hz peak — which was the main target — slight alterations are noticeable at higher frequencies. These changes occur because the room's effective volume decreases when the absorber is introduced.
 
 ```{figure} ./boundary_conditions_images/pressure_response_abs_B.svg
 :label: pressure-response-B
@@ -210,7 +210,7 @@ Comparison between the acoustic pressure with rigid walls and for a narrow-band 
 ```
 
 ### Wide-band absorber
-Similar equations are employed to design a wide-band absorber centered at 64 Hz. For a simple resonator, achieving a wide bandwidth comes at the expense of a lower absorption coefficient. Regarding the placement of this absorber, the room's mode shapes suggests that it is best to put it in a corner of the room. To do so, the absorber is divided into four smaller sections[^absorption-note], as illustrated in {numref}`room-w-absorber-B`. The new room configuration is meshed again.
+Similar equations are employed to design a wide-band absorber centered at 64 Hz. For a simple resonator, achieving a wide bandwidth comes at the expense of a lower absorption coefficient. Regarding the placement of this absorber, the room's mode shapes suggest that it is best to put it in a corner of the room. To do so, the absorber is divided into four smaller sections[^absorption-note], as illustrated in {numref}`room-w-absorber-B`. The new room configuration is meshed again.
 
 [^absorption-note]: To keep the same resonance and behavior, the depth of resonator should be changed. This was not done here for the sake of simplicity.
 
@@ -223,7 +223,7 @@ Shoebox-room with 34 Hz and 64 Hz absorbers.
 Using the previous `resonance_absorber()` function, we add another absorber to the simulation. Its impedance and absorption coefficients are displayed in {numref}`large-band-64`:
 
 ```python
-Z2 = resonance_absorber(frequency, f0=64, N=5, rs=5)
+Z2 = resonance_absorber(frequency, f0=64, N=5, rs_factor=5)
 bc.addSurfaceImpedance("absorber_64_Hz", 3, "impedance", Z2)
 ```
 
