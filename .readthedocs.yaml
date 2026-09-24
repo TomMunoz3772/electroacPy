@@ -13,14 +13,8 @@ build:
     python: "3.11"
     nodejs: "22"
   commands:
-    # Install myst
     - npm install -g mystmd
-    # Build the site
-    - cd docs/
-    - myst build --html
-    - cd ..
-    # Copy the output to Read the Docs expected location
+    - cd docs/ && myst build --html
     - mkdir -p $READTHEDOCS_OUTPUT/html/
     - cp -r docs/_build/html/. "$READTHEDOCS_OUTPUT/html"
-    # Clean up build artifacts
     - rm -rf docs/_build
